@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Ti ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg-1: #3a0a26;
+    --bg-2: #c2116b;
+    --bg-3: #ff4f9a;
+    --card-bg: #0b0714;
+    --card-bg-2: #150a20;
+    --gold: #e8c468;
+    --gold-bright: #ffe4a3;
+    --rose: #ff5f8f;
+    --text-soft: #f3e7d8;
+    --dim: rgba(243,231,216,0.55);
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0; padding:0; height:100%;
+    font-family:'Poppins', sans-serif;
+    color:var(--text-soft);
+  }
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:
+      radial-gradient(circle at 20% 15%, rgba(255,180,220,0.25), transparent 40%),
+      radial-gradient(circle at 85% 80%, rgba(255,120,180,0.25), transparent 45%),
+      linear-gradient(160deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3) 100%);
+    overflow:hidden;
+    position:relative;
+    padding:30px 14px;
+  }
+
+  /* ---------- Corazones flotantes de fondo ---------- */
+  .hearts-bg{ position:fixed; inset:0; pointer-events:none; z-index:0; }
+  .hearts-bg span{
+    position:absolute;
+    bottom:-10%;
+    font-size:22px;
+    opacity:0;
+    color:rgba(255,255,255,0.55);
+    animation:float-up linear infinite;
+    filter:drop-shadow(0 0 6px rgba(255,150,190,0.6));
+  }
+  @keyframes float-up{
+    0%{ transform:translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    10%{ opacity:0.8; }
+    90%{ opacity:0.6; }
+    100%{ transform:translateY(-115vh) translateX(20px) rotate(25deg); opacity:0; }
+  }
+
+  /* ---------- Marco tipo "teléfono" ---------- */
+  .frame{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:380px;
+    background:linear-gradient(180deg, var(--card-bg), var(--card-bg-2));
+    border:1px solid rgba(232,196,104,0.35);
+    border-radius:32px;
+    box-shadow:
+      0 0 0 6px rgba(0,0,0,0.15),
+      0 25px 60px rgba(0,0,0,0.45),
+      0 0 40px rgba(255,95,143,0.25) inset;
+    padding:34px 22px 28px;
+    min-height:560px;
+    overflow:hidden;
+  }
+
+  /* Cielo estrellado dentro de la tarjeta */
+  .stars{ position:absolute; inset:0; z-index:0; }
+  .stars span{
+    position:absolute;
+    width:2px; height:2px;
+    background:#fff;
+    border-radius:50%;
+    opacity:0.2;
+    animation:twinkle 3.5s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.1; }
+    50%{ opacity:0.9; }
+  }
+
+  /* Constelación en forma de corazón (elemento firma) */
+  .constellation{
+    position:absolute;
+    top:8px; left:50%;
+    transform:translateX(-50%);
+    width:220px; height:120px;
+    z-index:0;
+    opacity:0.5;
+  }
+  .constellation circle{ fill:var(--gold-bright); animation:twinkle 2.6s ease-in-out infinite; }
+  .constellation path{
+    fill:none; stroke:var(--gold); stroke-width:0.6; stroke-dasharray:2 3; opacity:0.5;
+  }
+
+  .screen{
+    position:relative;
+    z-index:1;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    height:100%;
+    animation:fade-in 0.5s ease;
+  }
+  .screen.active{ display:flex; }
+  @keyframes fade-in{ from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:translateY(0);} }
+
+  h1.title{
+    font-family:'Cinzel', serif;
+    font-size:1.5rem;
+    letter-spacing:1px;
+    margin:14px 0 2px;
+    background:linear-gradient(180deg, var(--gold-bright), var(--gold));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    text-shadow:0 0 18px rgba(232,196,104,0.35);
+  }
+  .subtitle{
+    font-size:0.8rem;
+    color:var(--dim);
+    letter-spacing:0.5px;
+    margin-bottom:18px;
+  }
+
+  /* ---------- Candado ---------- */
+  .lock-icon{
+    font-size:2rem;
+    filter:drop-shadow(0 0 10px rgba(232,196,104,0.7));
+    animation:pulse-lock 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse-lock{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+  }
+
+  /* ---------- Dots de la clave ---------- */
+  .dots{ display:flex; gap:10px; margin-bottom:22px; }
+  .dot{
+    width:11px; height:11px;
+    border-radius:50%;
+    border:1px solid var(--gold);
+    background:transparent;
+    transition:all .2s ease;
+  }
+  .dot.filled{
+    background:var(--gold-bright);
+    box-shadow:0 0 10px var(--gold-bright);
+  }
+  .dots.shake{ animation:shake 0.4s; }
+  @keyframes shake{
+    0%,100%{ transform:translateX(0); }
+    25%{ transform:translateX(-8px); }
+    75%{ transform:translateX(8px); }
+  }
+
+  /* ---------- Teclado numérico ---------- */
+  .keypad{
+    display:grid;
+    grid-template-columns:repeat(3, 64px);
+    gap:12px;
+    justify-content:center;
+  }
+  .key{
+    width:64px; height:64px;
+    border-radius:50%;
+    border:1px solid rgba(232,196,104,0.4);
+    background:rgba(255,255,255,0.03);
+    color:var(--text-soft);
+    font-size:1.15rem;
+    font-family:'Poppins', sans-serif;
+    cursor:pointer;
+    transition:all .15s ease;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .key:hover{ background:rgba(232,196,104,0.15); }
+  .key:active{ transform:scale(0.92); box-shadow:0 0 14px rgba(232,196,104,0.6); }
+  .key.fn{ color:var(--rose); font-size:1rem; }
+
+  /* ---------- Contador ---------- */
+  .counter-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:10px;
+    margin:18px 0 24px;
+    width:100%;
+  }
+  .counter-box{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgba(232,196,104,0.35);
+    border-radius:12px;
+    padding:10px 4px;
+    box-shadow:0 0 14px rgba(232,196,104,0.08) inset;
+  }
+  .counter-box .num{
+    font-family:'Cinzel', serif;
+    font-size:1.5rem;
+    color:var(--gold-bright);
+    text-shadow:0 0 10px rgba(232,196,104,0.5);
+    display:block;
+  }
+  .counter-box .lbl{
+    font-size:0.6rem;
+    letter-spacing:1px;
+    color:var(--dim);
+    text-transform:uppercase;
+  }
+
+  .btn{
+    font-family:'Poppins',sans-serif;
+    font-size:0.75rem;
+    letter-spacing:1px;
+    padding:12px 18px;
+    border-radius:999px;
+    border:1px solid var(--rose);
+    background:transparent;
+    color:var(--text-soft);
+    cursor:pointer;
+    transition:all .2s ease;
+    text-transform:uppercase;
+  }
+  .btn:hover{
+    background:rgba(255,95,143,0.15);
+    box-shadow:0 0 16px rgba(255,95,143,0.5);
+  }
+  .btn-row{ display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  .btn-back{
+    margin-top:auto;
+    border-color:var(--gold);
+  }
+
+  /* ---------- Recuerdos ---------- */
+  .fan{
+    position:relative;
+    width:100%;
+    height:230px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin:10px 0 6px;
+  }
+  .polaroid{
+    position:absolute;
+    width:130px;
+    height:170px;
+    background:#fdf8ee;
+    border-radius:6px;
+    padding:8px 8px 24px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.5);
+    transition:all .35s ease;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:2.6rem;
+  }
+  .polaroid .cap{
+    position:absolute;
+    bottom:6px;
+    font-size:0.55rem;
+    color:#555;
+    font-family:'Poppins',sans-serif;
+  }
+  .mem-caption{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1rem;
+    color:var(--gold-bright);
+    min-height:26px;
+    margin-bottom:10px;
+  }
+  .fan-nav{ display:flex; gap:18px; align-items:center; margin-bottom:14px; }
+  .arrow{
+    cursor:pointer;
+    font-size:1.4rem;
+    color:var(--gold);
+    user-select:none;
+    transition:transform .15s;
+  }
+  .arrow:hover{ transform:scale(1.2); }
+
+  /* ---------- Carta ---------- */
+  .letter-box{
+    width:100%;
+    min-height:260px;
+    border:1px solid var(--gold);
+    border-radius:14px;
+    background:rgba(255,255,255,0.02);
+    box-shadow:0 0 22px rgba(232,196,104,0.25) inset, 0 0 18px rgba(232,196,104,0.15);
+    padding:18px;
+    margin-bottom:18px;
+    text-align:left;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.05rem;
+    line-height:1.55;
+    white-space:pre-wrap;
+    overflow-y:auto;
+  }
+  .cursor{
+    display:inline-block;
+    width:2px; height:1em;
+    background:var(--gold-bright);
+    vertical-align:middle;
+    animation:blink 0.9s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{ opacity:0; } }
+
+  .polaroid img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 3px;
+}
+</style>
+</head>
+<body>
+
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="frame">
+  <div class="stars" id="stars"></div>
+  <svg class="constellation" viewBox="0 0 220 120">
+    <path d="M110,105 C40,55 55,10 90,20 C100,23 108,35 110,45 C112,35 120,23 130,20 C165,10 180,55 110,105 Z"/>
+    <circle cx="110" cy="105" r="1.6"/><circle cx="60" cy="60" r="1.6"/><circle cx="90" cy="20" r="1.6"/>
+    <circle cx="130" cy="20" r="1.6"/><circle cx="160" cy="60" r="1.6"/><circle cx="110" cy="45" r="1.6"/>
+  </svg>
+
+  <!-- PANTALLA 1: BLOQUEO -->
+  <section class="screen active" id="screen-lock">
+    <div class="lock-icon">🔒</div>
+    <h1 class="title" id="lockTitle">Feliz Aniversario</h1>
+    <p class="subtitle" id="lockSubtitle">Ingresa nuestra fecha</p>
+    <div class="dots" id="dots"></div>
+    <div class="keypad" id="keypad"></div>
+  </section>
+
+  <!-- PANTALLA 2: CONTADOR -->
+  <section class="screen" id="screen-main">
+    <h1 class="title">Nuestro Tiempo Juntos</h1>
+    <div class="counter-grid">
+      <div class="counter-box"><span class="num" id="c-years">0</span><span class="lbl">Años</span></div>
+      <div class="counter-box"><span class="num" id="c-months">0</span><span class="lbl">Meses</span></div>
+      <div class="counter-box"><span class="num" id="c-days">0</span><span class="lbl">Días</span></div>
+      <div class="counter-box"><span class="num" id="c-hours">0</span><span class="lbl">Horas</span></div>
+      <div class="counter-box"><span class="num" id="c-min">0</span><span class="lbl">Min</span></div>
+      <div class="counter-box"><span class="num" id="c-sec">0</span><span class="lbl">Seg</span></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" onclick="showScreen('memories')">Ver Recuerdos</button>
+      <button class="btn" onclick="showScreen('letter')">Leer Carta</button>
+    </div>
+  </section>
+
+  <!-- PANTALLA 3: RECUERDOS -->
+  <section class="screen" id="screen-memories">
+    <h1 class="title">Recuerdos</h1>
+    <div class="fan" id="fan"></div>
+    <div class="mem-caption" id="memCaption"></div>
+    <div class="fan-nav">
+      <span class="arrow" onclick="moveMemory(-1)">&#10094;</span>
+      <span class="arrow" onclick="moveMemory(1)">&#10095;</span>
+    </div>
+    <button class="btn btn-back" onclick="showScreen('main')">Volver</button>
+  </section>
+
+  <!-- PANTALLA 4: CARTA -->
+  <section class="screen" id="screen-letter">
+    <h1 class="title">Para Ti</h1>
+    <div class="letter-box" id="letterBox"></div>
+    <button class="btn btn-back" onclick="showScreen('main')">Volver</button>
+  </section>
+</div>
+
+<script>
+/* =======================================================
+   CONFIGURA AQUÍ TU CÁPSULA — todo lo demás ya funciona
+   ======================================================= */
+const CONFIG = {
+  // Clave de 6 dígitos para desbloquear (por defecto DDMMAA)
+  code: "281223",
+
+  // Fecha/hora exacta desde la que cuenta el tiempo juntos
+  startDate: "2023-12-28T00:00:00",
+
+  titulo: "Feliz Aniversario",
+  subtitulo: "Ingresa nuestra fecha",
+
+  recuerdos: [
+    { img: "fotos/1.jpg", caption: "Todo comenzó con una amistad" },
+    { img: "fotos/2.jpg", caption: "Nuestro romance secreto" },
+    { img: "fotos/3.jpg", caption: "Tres años eligiéndonos oficialmente" },
+    { img: "fotos/4.jpg", caption: "Un amor que también abraza a mi hijo" },
+    { img: "fotos/5.jpg", caption: "Esto apenas comienza: quiero toda una vida contigo" },
+    {img: "fotos/6.jpg",caption: "TE AMO"}
+  ],
+
+  carta: `Amor mio,
+
+Gracias por cada risa, cada abrazo y cada pequeño instante que hemos construido juntos.
+
+Este tiempo a tu lado ha sido muy bonito y agradable en mi vida, y apenas estamos empezando.
+
+Te amo hoy, mañana y siempre.
+
+— Por 100pre Tuyo/a`
+};
+/* ======================================================= */
+
+let buffer = "";
+
+/* ---------- Construir dots según longitud del código ---------- */
+const dotsEl = document.getElementById('dots');
+function renderDots(){
+  dotsEl.innerHTML = "";
+  for(let i=0;i<CONFIG.code.length;i++){
+    const d = document.createElement('div');
+    d.className = 'dot' + (i < buffer.length ? ' filled' : '');
+    dotsEl.appendChild(d);
+  }
+}
+renderDots();
+document.getElementById('lockTitle').textContent = CONFIG.titulo;
+document.getElementById('lockSubtitle').textContent = CONFIG.subtitulo;
+
+/* ---------- Teclado numérico ---------- */
+const keys = ["1","2","3","4","5","6","7","8","9","C","0","⌫"];
+const keypadEl = document.getElementById('keypad');
+keys.forEach(k=>{
+  const btn = document.createElement('button');
+  btn.className = 'key' + (k==="C"||k==="⌫" ? ' fn' : '');
+  btn.textContent = k;
+  btn.onclick = () => handleKey(k);
+  keypadEl.appendChild(btn);
+});
+
+function handleKey(k){
+  if(k === "C"){
+    buffer = "";
+  } else if(k === "⌫"){
+    buffer = buffer.slice(0,-1);
+  } else if(buffer.length < CONFIG.code.length){
+    buffer += k;
+  }
+  renderDots();
+
+  if(buffer.length === CONFIG.code.length){
+    if(buffer === CONFIG.code){
+      setTimeout(()=> showScreen('main'), 200);
+    } else {
+      dotsEl.classList.add('shake');
+      setTimeout(()=>{
+        dotsEl.classList.remove('shake');
+        buffer = "";
+        renderDots();
+      }, 450);
+    }
+  }
+}
+
+/* ---------- Navegación entre pantallas ---------- */
+function showScreen(name){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  if(name === 'letter') startTypewriter();
+  if(name === 'memories') renderFan();
+}
+
+/* ---------- Contador en vivo ---------- */
+function updateCounter(){
+  const now = new Date();
+  const start = new Date(CONFIG.startDate);
+  let years = now.getFullYear() - start.getFullYear();
+  let months = now.getMonth() - start.getMonth();
+  let days = now.getDate() - start.getDate();
+  let hours = now.getHours() - start.getHours();
+  let minutes = now.getMinutes() - start.getMinutes();
+  let seconds = now.getSeconds() - start.getSeconds();
+
+  if(seconds < 0){ seconds += 60; minutes--; }
+  if(minutes < 0){ minutes += 60; hours--; }
+  if(hours < 0){ hours += 24; days--; }
+  if(days < 0){
+    const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+    days += prevMonthDays; months--;
+  }
+  if(months < 0){ months += 12; years--; }
+
+  document.getElementById('c-years').textContent = years;
+  document.getElementById('c-months').textContent = months;
+  document.getElementById('c-days').textContent = days;
+  document.getElementById('c-hours').textContent = hours;
+  document.getElementById('c-min').textContent = minutes;
+  document.getElementById('c-sec').textContent = seconds;
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+/* ---------- Recuerdos: carrusel en abanico ---------- */
+let memIndex = 0;
+const fanEl = document.getElementById('fan');
+const memCaptionEl = document.getElementById('memCaption');
+
+function renderFan(){
+  fanEl.innerHTML = "";
+  const total = CONFIG.recuerdos.length;
+  CONFIG.recuerdos.forEach((m, i) => {
+    let offset = i - memIndex;
+    // Normalizar offset al rango [-total/2, total/2]
+    if(offset > total/2) offset -= total;
+    if(offset < -total/2) offset += total;
+
+    const card = document.createElement('div');
+    card.className = 'polaroid';
+    const isCenter = offset === 0;
+    const dist = Math.abs(offset);
+    card.style.transform = `translateX(${offset*70}px) rotate(${offset*12}deg) scale(${isCenter?1:0.8})`;
+    card.style.zIndex = 10 - dist;
+    card.style.opacity = dist > 2 ? 0 : (isCenter ? 1 : 0.6);
+    card.innerHTML = `<img src="${m.img}" alt="${m.caption}"><span class="cap">${m.caption}</span>`;
+    card.onclick = () => { memIndex = i; renderFan(); };
+    fanEl.appendChild(card);
+  });
+  memCaptionEl.textContent = CONFIG.recuerdos[memIndex].caption;
+}
+function moveMemory(dir){
+  const total = CONFIG.recuerdos.length;
+  memIndex = (memIndex + dir + total) % total;
+  renderFan();
+}
+
+/* ---------- Carta con efecto máquina de escribir ---------- */
+let typing = false;
+function startTypewriter(){
+  const box = document.getElementById('letterBox');
+  box.innerHTML = '<span class="cursor"></span>';
+  if(typing) return;
+  typing = true;
+  let i = 0;
+  const text = CONFIG.carta;
+  const interval = setInterval(()=>{
+    box.innerHTML = text.slice(0, i) + '<span class="cursor"></span>';
+    box.scrollTop = box.scrollHeight;
+    i++;
+    if(i > text.length){
+      clearInterval(interval);
+      typing = false;
+    }
+  }, 28);
+}
+
+/* ---------- Fondo: estrellas ---------- */
+const starsEl = document.getElementById('stars');
+for(let i=0;i<50;i++){
+  const s = document.createElement('span');
+  s.style.top = Math.random()*100+'%';
+  s.style.left = Math.random()*100+'%';
+  s.style.animationDelay = (Math.random()*3.5)+'s';
+  starsEl.appendChild(s);
+}
+
+/* ---------- Fondo: corazones flotantes ---------- */
+const heartsBg = document.getElementById('heartsBg');
+const heartChars = ["❤","💕","💗","♥"];
+for(let i=0;i<18;i++){
+  const h = document.createElement('span');
+  h.textContent = heartChars[Math.floor(Math.random()*heartChars.length)];
+  h.style.left = Math.random()*100+'%';
+  h.style.fontSize = (14 + Math.random()*20)+'px';
+  h.style.animationDuration = (8 + Math.random()*10)+'s';
+  h.style.animationDelay = (Math.random()*10)+'s';
+  heartsBg.appendChild(h);
+}
+</script>
+</body>
+</html>
